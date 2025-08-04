@@ -1,0 +1,251 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 1rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+  background-color: #fff;
+  color: #333;
+}
+body.dark-mode .container {
+  background-color: #1e1e1e;
+  color: #dfe4d3;
+  box-shadow: 0 0 20px #0008;
+}
+
+body.light-mode {
+  background-color: #f6f7fa;
+  color: #282c34;
+}
+body.dark-mode {
+  background-color: #121212;
+  color: #c8d6c0;
+}
+
+h1,
+h2 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+button {
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #26734d;
+  color: white;
+  transition: background-color 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+button:hover {
+  background-color: #3f7d34;
+}
+
+input[type='search'],
+input[type='number'] {
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+
+body.dark-mode input[type='search'],
+body.dark-mode input[type='number'] {
+  background-color: #222;
+  color: #c8d6c0;
+  border-color: #47652a;
+}
+
+.category-bar {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.category-item {
+  flex: 0 0 auto;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  width: 90px;
+}
+
+.category-item img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.category-item.active img {
+  border-color: #9dcc77;
+}
+
+.category-item span {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Dish Grid */
+#dish-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.dish-card {
+  width: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+  transition: transform 0.2s ease;
+  background-color: #fafafa;
+}
+body.dark-mode .dish-card {
+  background-color: #2a2a2a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.dish-card:hover {
+  transform: translateY(-5px);
+}
+
+.dish-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+}
+.dish-card h3 {
+  margin: 0 0 0.6rem 0;
+  font-size: 1.15rem;
+}
+
+.dish-card button {
+  padding: 0.45rem 1.3rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #9dcc77;
+  color: #181818;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  user-select: none;
+}
+.dish-card button:hover {
+  background-color: #b4e178;
+}
+
+/* Cook Mode */
+#cook-mode {
+  background-color: transparent;
+  padding-top: 0.5rem;
+}
+#back-btn {
+  background: #444;
+  color: #c6d963;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+#dish-title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-size: 1.6rem;
+}
+#dish-img {
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Ingredient list */
+#ingredient-list {
+  list-style: none;
+  margin-top: 1rem;
+  padding-left: 1rem;
+  font-size: 1.05rem;
+  max-height: 350px;
+  overflow-y: auto;
+}
+#ingredient-list li {
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+#ingredient-list input[type='checkbox'] {
+  transform: scale(1.3);
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+/* Serving count input */
+#serving-count {
+  margin-left: 0.5rem;
+  width: 65px;
+  padding: 0.3rem;
+  border-radius: 6px;
+  border: 1px solid #a4cb50;
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Preparation steps ordered list */
+#steps-list {
+  margin-top: 1rem;
+  padding-left: 1.2rem;
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem 0.8rem;
+  }
+  #dish-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .dish-card {
+    width: 95%;
+  }
+  .category-bar {
+    justify-content: space-around;
+  }
+  .category-item {
+    width: 75px;
+  }
+  .category-item img {
+    width: 75px;
+    height: 75px;
+  }
+}
